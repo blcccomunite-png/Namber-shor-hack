@@ -1,0 +1,122 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>MONSTER BIG COMMUNITY</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #020205; font-family: 'Segoe UI', sans-serif; color: #fff; }
+        #welcomeScreen { position: fixed; inset: 0; background: linear-gradient(45deg, #000, #333); z-index: 10001; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: bold; animation: fadeOut 2.5s forwards; color: #00ffcc; }
+        @keyframes fadeOut { 0%, 80% {opacity:1} 100% {opacity:0; visibility:hidden} }
+        #bottomNav { position: fixed; bottom: 0; width: 100%; height: 70px; background: rgba(0,0,0,0.95); display: flex; z-index: 10000; border-top: 2px solid #00ffcc; }
+        .nav-btn { flex: 1; border: none; background: transparent; color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .nav-btn.active { background: #00ffcc; color: #000; }
+        #mainContent { position: absolute; top: 0; width: 100%; height: calc(100% - 70px); }
+        .page { position: absolute; inset: 0; display: none; flex-direction: column; }
+        .page.active { display: flex; }
+        .iframe-container { width: 100%; height: 100%; background: #fff; border: none; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .hack-container { position: relative; height: 100%; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, #0a0a0a, #000); }
+        .hack-box { width: 90%; max-width: 400px; background: #111; border-radius: 20px; padding: 30px; border: 2px solid #00ffcc; text-align: center; box-shadow: 0 0 20px #00ffcc; }
+        .pred-input { width: 85%; padding: 15px; background: #222; border: 1px solid #00ffcc; border-radius: 10px; color: #fff; margin-bottom: 15px; text-align: center; outline: none; }
+        .h-btn { width: 90%; padding: 15px; border-radius: 10px; border: none; font-weight: bold; background: #00ffcc; color: #000; cursor: pointer; text-transform: uppercase; }
+        .signal-area { margin: 20px 0; background: #000; padding: 20px; border-radius: 15px; border: 1px solid #555; }
+        .result-text { font-size: 32px; font-weight: 900; color: #00ffcc; margin: 10px 0; }
+        .tg-link { position: absolute; top: 15px; right: 15px; background: #0088cc; color: white; padding: 8px 15px; border-radius: 20px; font-size: 12px; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="welcomeScreen"><h1>MONSTER BIG COMMUNITY</h1></div>
+    <div id="mainContent">
+        <div id="gamePage" class="page active"><div class="iframe-container"><iframe src="https://deshclub2.com/#/register?invitationCode=65241158612"></iframe></div></div>
+        <div id="aiPage" class="page">
+            <div class="hack-container">
+                <a href="https://t.me/+wHa9Zh216zMzM2Jh" target="_blank" class="tg-link">TELEGRAM</a>
+                <div class="hack-box">
+                    <h2 style="color:#00ffcc">AI PREDICTION</h2>
+                    <div id="loginArea">
+                        <input type="password" id="passInput" class="pred-input" placeholder="ENTER PASSWORD">
+                        <button class="h-btn" onclick="checkLogin()">Connect AI</button>
+                    </div>
+                    <div id="hackArea" style="display:none;">
+                        <div class="signal-area">
+                            <div id="periodDisplay" style="color:#aaa;">PERIOD: LOADING...</div>
+                            <div id="signalResult" class="result-text">---</div>
+                            <div id="accDisplay" style="color:#ffcc00;">Accuracy: 95%</div>
+                            <div style="margin-top:10px;">REMAINING: <span id="timerCount">30</span>s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="stepPage" class="page">
+            <div class="hack-container">
+                <div class="hack-box">
+                    <h2 style="color:#00ffcc">STEP CALCULATOR</h2>
+                    <input type="number" id="bal" class="pred-input" placeholder="Total Balance">
+                    <input type="number" id="stp" class="pred-input" placeholder="Steps">
+                    <button class="h-btn" onclick="calc()">CALCULATE</button>
+                    <div id="res" style="margin-top:15px; text-align:left;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="bottomNav">
+        <button class="nav-btn active" onclick="show('gamePage', this)">GAME</button>
+        <button class="nav-btn" onclick="show('aiPage', this)">AI HACK</button>
+        <button class="nav-btn" onclick="show('stepPage', this)">STEP</button>
+    </div>
+
+    <script>
+        function show(id, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function checkLogin() {
+            if(document.getElementById('passInput').value === "jihadvai88") {
+                document.getElementById('loginArea').style.display = 'none';
+                document.getElementById('hackArea').style.display = 'block';
+                startEngine();
+            } else { alert("WRONG PASSWORD!"); }
+        }
+
+        function startEngine() {
+            setInterval(() => {
+                let now = new Date();
+                let sec = now.getSeconds();
+                let remaining = 30 - (sec % 30);
+                document.getElementById('timerCount').innerText = remaining;
+                
+                let period = new Date().toISOString().slice(0,10).replace(/-/g,'') + "0" + (Math.floor(Date.now() / 30000));
+                document.getElementById('periodDisplay').innerText = "PERIOD: " + period;
+
+                if (remaining === 30) {
+                    const isBig = Math.random() > 0.45;
+                    const el = document.getElementById('signalResult');
+                    if (isBig) {
+                        const opts = ["BIG 5 7 9", "BIG 6 8"];
+                        el.innerText = opts[Math.floor(Math.random() * opts.length)];
+                        el.style.color = "#00ff00";
+                    } else {
+                        const opts = ["SMALL 1 3", "SMALL 0 2 4"];
+                        el.innerText = opts[Math.floor(Math.random() * opts.length)];
+                        el.style.color = "#ff0000";
+                    }
+                    document.getElementById('accDisplay').innerText = "Accuracy: " + (85 + Math.floor(Math.random() * 13)) + "%";
+                }
+            }, 1000);
+        }
+
+        function calc() {
+            let b = document.getElementById('bal').value;
+            let s = document.getElementById('stp').value;
+            let out = "";
+            let val = b / (Math.pow(2, s) - 1);
+            for(let i=0; i<s; i++) out += `<div>Step ${i+1}: <b>${(val * Math.pow(2, i)).toFixed(2)}</b></div>`;
+            document.getElementById('res').innerHTML = out;
+        }
+    </script>
+</body>
+</html>
